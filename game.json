@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "FreeCell",
-  "description": "Use four free cells to move all 52 cards to the foundations from Ace to King. Classic FreeCell solitaire, free to play in your browser.",
-  "about": "FreeCell is the solitaire where luck plays almost no part: all 52 cards are dealt face up into eight columns, so every move is a decision you can see coming. Build the four foundations up by suit from Ace to King to win.\n\nIn the columns you stack cards downward in alternating colors, red on black and black on red. The four free cells in the top-left corner each hold one card and are the key to the game: they let you dig out buried Aces and rearrange long sequences. The number of cards you can move at once depends on how many free cells and empty columns you have, and the game shows you the limit.\n\nEach deal has a number, so you can replay the same game later. Safe cards fly to the foundations on their own, and you can undo any move.",
-  "howToPlay": "Move cards between columns by placing a card on one of the opposite color and one rank higher. Any card can go into an empty free cell or an empty column. Build each foundation by suit from Ace to King. You win when all four foundations are complete.",
+  "description": "Use four free cells to move all 52 cards to the foundations from Ace to King. Numbered and daily FreeCell deals, hints and undo, free in your browser.",
+  "about": "FreeCell is the solitaire where luck plays almost no part: all 52 cards are dealt face up into eight columns, so every move is a decision you can see coming. Build the four foundations up by suit from Ace to King to win.\n\nIn the columns you stack cards downward in alternating colors, red on black and black on red. The four free cells in the top-left corner each hold one card and are the key to the game: they let you dig out buried Aces and rearrange long sequences. The number of cards you can move at once depends on how many free cells and empty columns you have.\n\nEach deal has a number, so you can replay the same game later or challenge a friend with it, and there is a fresh daily deal every day. Safe cards fly to the foundations on their own, your game is saved automatically so you can continue later, and a hint button suggests a move when you are stuck.",
+  "howToPlay": "Move cards between columns by placing a card on one of the opposite color and one rank higher. Any card can go into an empty free cell or an empty column. Build each foundation by suit from Ace to King. You win when all four foundations are complete. Drag a card, tap it to send it to the best place, or play with the arrow keys and Enter.",
   "controls": [
     {
       "input": "Drag",
@@ -12,6 +12,14 @@
     {
       "input": "Tap / Click",
       "action": "Send a card to the best place"
+    },
+    {
+      "input": "Arrow keys + Enter",
+      "action": "Pick up and drop cards by keyboard"
+    },
+    {
+      "input": "H / Hint",
+      "action": "Suggest a move"
     },
     {
       "input": "Z / Undo",
@@ -26,7 +34,8 @@
     "Free the Aces and Twos early: they are often buried deep in the columns.",
     "Try not to fill all four free cells, or you will run out of moves.",
     "An empty column doubles the number of cards you can move at once.",
-    "Plan a few moves ahead before committing a card to a free cell."
+    "Plan a few moves ahead before committing a card to a free cell.",
+    "Stuck? The hint button points at a useful move and says why."
   ],
   "faq": [
     {
@@ -40,6 +49,14 @@
     {
       "question": "Can every FreeCell game be won?",
       "answer": "Almost all of them. Very rare deals have no solution; if you get stuck, undo a few moves and try another path."
+    },
+    {
+      "question": "What is the daily deal?",
+      "answer": "One numbered deal for today, the same for everyone. A new one arrives tomorrow."
+    },
+    {
+      "question": "Can I continue a game later?",
+      "answer": "Yes. Your game is saved automatically on this device, and the start screen offers to continue it."
     }
   ],
   "category": "Card",
