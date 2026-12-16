@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "FreeCell",
-  "description": "Use four free cells to move all 52 cards to the foundations from Ace to King. Numbered and daily FreeCell deals, hints and undo, free in your browser.",
-  "about": "FreeCell is the solitaire where luck plays almost no part: all 52 cards are dealt face up into eight columns, so every move is a decision you can see coming. Build the four foundations up by suit from Ace to King to win.\n\nIn the columns you stack cards downward in alternating colors, red on black and black on red. The four free cells in the top-left corner each hold one card and are the key to the game: they let you dig out buried Aces and rearrange long sequences. The number of cards you can move at once depends on how many free cells and empty columns you have.\n\nEach deal has a number, so you can replay the same game later or challenge a friend with it, and there is a fresh daily deal every day. Safe cards fly to the foundations on their own, your game is saved automatically so you can continue later, and a hint button suggests a move when you are stuck.",
-  "howToPlay": "Move cards between columns by placing a card on one of the opposite color and one rank higher. Any card can go into an empty free cell or an empty column. Build each foundation by suit from Ace to King. You win when all four foundations are complete. Drag a card, tap it to send it to the best place, or play with the arrow keys and Enter.",
+  "description": "Use four free cells on a green baize table to move all 52 cards to the foundations from Ace to King. Numbered and daily FreeCell deals, hints and undo, free in your browser.",
+  "about": "FreeCell is the solitaire where luck plays almost no part: all 52 cards are dealt face up on a green baize table into eight columns, so every move is a decision you can see coming. Build the four foundations up by suit from Ace to King to win.\n\nIn the columns you stack cards downward in alternating colors, red on black and black on red. The four free cells in the top-left corner each hold one card and are the key to the game: they let you dig out buried Aces and rearrange long sequences. The number of cards you can move at once depends on how many free cells and empty columns you have.\n\nEach deal has a number, so you can replay the same game later or challenge a friend with it, and there is a fresh daily deal every day. Safe cards fly to the foundations on their own, your game is saved automatically so you can continue later, and a hint button suggests a move when you are stuck.",
+  "howToPlay": "Move cards between columns by placing a card on one of the opposite color and one rank higher. Any card can go into an empty free cell or an empty column. Build each foundation by suit from Ace to King. You win when all four foundations are complete. Drag a card, tap it to send it to the best place, or play with the arrow keys and Enter. The scoreboard at the top counts the cards home; Undo, Hint, Restart and New deal sit in the wooden bar at the bottom, and the red button top-right toggles fullscreen.",
   "controls": [
     {
       "input": "Drag",
@@ -28,6 +28,10 @@
     {
       "input": "Esc / P",
       "action": "Pause"
+    },
+    {
+      "input": "Red button (top-right)",
+      "action": "Fullscreen on/off"
     }
   ],
   "tips": [
@@ -44,7 +48,7 @@
     },
     {
       "question": "Can I play FreeCell on a phone or tablet?",
-      "answer": "Yes. Tap a card to move it automatically or drag it. On phones landscape gives bigger cards, and tablets work in both orientations."
+      "answer": "Yes. Tap a card to move it automatically or drag it — no extra buttons over the table. On phones landscape gives bigger cards, tablets work in both orientations, and the red button top-right is fullscreen."
     },
     {
       "question": "Can every FreeCell game be won?",
