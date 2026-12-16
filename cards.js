@@ -78,7 +78,7 @@
       // figure: cornice colorata con iniziale e seme
       const fx = x + w * 0.14, fy = y + h * 0.33, fw = w * 0.72, fh = h * 0.58;
       const g = c.createLinearGradient(fx, fy, fx, fy + fh);
-      g.addColorStop(0, isRed(card.s) ? '#ffe3e6' : '#e3e8f7'); g.addColorStop(1, isRed(card.s) ? '#ffc9d0' : '#c9d3ef');
+      g.addColorStop(0, isRed(card.s) ? '#ffe3e6' : '#e8ecd9'); g.addColorStop(1, isRed(card.s) ? '#ffc9d0' : '#ccd6b4');
       rr(c, fx, fy, fw, fh, w * 0.06); c.fillStyle = g; c.fill();
       c.strokeStyle = col; c.lineWidth = Math.max(1, w * 0.02); c.stroke();
       c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -119,11 +119,11 @@
   }
   function slot(c, x, y, w, h, label) {
     rr(c, x, y, w, h, w * 0.09);
-    c.fillStyle = 'rgba(0,0,0,.12)'; c.fill();
-    c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 1.5; c.setLineDash([5, 5]); c.stroke(); c.setLineDash([]);
+    c.fillStyle = 'rgba(0,0,0,.16)'; c.fill();
+    c.strokeStyle = 'rgba(201,162,39,.55)'; c.lineWidth = 1.5; c.setLineDash([5, 5]); c.stroke(); c.setLineDash([]);
     if (label !== undefined && label !== null) {
-      if (typeof label === 'number') suit(c, label, x + w / 2, y + h / 2, w * 0.4, 'rgba(255,255,255,.22)');
-      else { c.fillStyle = 'rgba(255,255,255,.3)'; c.font = `800 ${w * 0.22}px system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, x + w / 2, y + h / 2); }
+      if (typeof label === 'number') suit(c, label, x + w / 2, y + h / 2, w * 0.4, 'rgba(255,248,234,.28)');
+      else { c.fillStyle = 'rgba(255,248,234,.42)'; c.font = `800 ${w * 0.22}px system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, x + w / 2, y + h / 2); }
     }
   }
 

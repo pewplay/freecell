@@ -12,8 +12,9 @@
   var C = window.Cards;
   var $ = function (id) { return document.getElementById(id); };
   var canvas = $('game'), ctx = canvas.getContext('2d');
-  var startEl = $('start'), overlayEl = $('overlay'), hudEl = $('hud'),
-      cornerEl = $('corner'), barEl = $('bar'), msgEl = $('msg'), srEl = $('sr-status');
+  var startEl = $('start'), overlayEl = $('overlay'), hudEl = $('hud-mode'),
+      scoreEl = $('scoreboard'), barEl = $('bar'), msgEl = $('msg'), srEl = $('sr-status'),
+      btnPause = $('btn-pause'), btnFs = $('btn-fullscreen');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ── salvataggi (prefisso gioco; vecchie chiavi stats/muted intatte) ──
@@ -92,7 +93,7 @@
   function enterGame() {
     state = 'playing';
     startEl.classList.add('hidden'); overlayEl.classList.add('hidden');
-    hudEl.classList.remove('hidden'); cornerEl.classList.remove('hidden'); barEl.classList.remove('hidden');
+    hudEl.classList.remove('hidden'); scoreEl.classList.remove('hidden'); btnPause.classList.remove('hidden'); barEl.classList.remove('hidden');
     cursor = { pile: 8, idx: Math.max(0, cols[0].length - 1) };
     layout(); updateHud();
   }
@@ -280,7 +281,7 @@
     winSound();
     if (!reduced) for (var i = 0; i < 70; i++) particles.push({
       x: W / 2, y: H / 2, vx: (Math.random() - 0.5) * 520, vy: -Math.random() * 420 - 60,
-      life: 1.4 + Math.random(), col: ['#4fb3ff', '#ffffff', '#ffd54a', '#ff6b8b'][i % 4]
+      life: 1.4 + Math.random(), col: ['#c9a227', '#fff8ea', '#2a8557', '#d2273f'][i % 4]
     });
     setTimeout(function () {
       showPanel(rec ? 'New best time!' : 'You won!',
@@ -295,19 +296,23 @@
 
   // ── geometria ──
   function layout() {
-    var pad = 8;
-    var cw = Math.min((W - pad * 2) / 8.6, (H - 150) / 4.3, 104);
-    cw = Math.max(30, cw);
+    /* reserve the HUD row(s) on top and the wooden action bar below:
+       the table never slides under either */
+    var pad = Math.max(14, Math.min(44, W * 0.035));
+    var rowY = W <= 640 ? 148 : (H <= 520 ? 78 : 116);
+    var bottom = H <= 520 && W > 640 ? 66 : 88;
+    var cw = Math.min((W - pad * 2) / 8.55, (H - rowY - bottom - 16) / (H <= 520 && W > 640 ? 4.65 : 4.05), 100);
+    cw = Math.max(28, cw);
     var ch = cw * 1.4;
-    var gap = Math.min((W - pad * 2 - cw * 8) / 7, cw * 0.18);
-    var rowY = W < 560 ? 68 : 58;
-    geo = { cw: cw, ch: ch, gap: gap, x0: (W - cw * 8 - gap * 7) / 2, rowY: rowY, top: rowY + ch + 14 };
+    var gap = Math.min((W - pad * 2 - cw * 8) / 7, cw * 0.2);
+    geo = { cw: cw, ch: ch, gap: gap, x0: (W - cw * 8 - gap * 7) / 2,
+            rowY: rowY, top: rowY + ch + 16, bottom: bottom };
   }
   var colX = function (i) { return geo.x0 + i * (geo.cw + geo.gap); };
   var cellPos = function (i) { return { x: colX(i), y: geo.rowY }; };
   var foundPos = function (s) { return { x: colX(4 + s), y: geo.rowY }; };
   function stepFor(col) {
-    var avail = H - 78 - geo.top - geo.ch;
+    var avail = H - (geo.bottom || 88) - geo.top - geo.ch;
     return Math.max(6, Math.min(geo.ch * 0.34, avail / Math.max(1, col.length - 1)));
   }
   var cardPos = function (i, k) { return { x: colX(i), y: geo.top + k * stepFor(cols[i]) }; };
@@ -337,10 +342,28 @@
   }
   function draw() {
     var light = document.documentElement.getAttribute('data-theme') === 'light';
-    var g = ctx.createRadialGradient(W / 2, H * 0.38, 20, W / 2, H / 2, Math.max(W, H) * 0.85);
-    if (light) { g.addColorStop(0, '#3d84bd'); g.addColorStop(1, '#1d5a8a'); }
-    else { g.addColorStop(0, '#1d5a8a'); g.addColorStop(1, '#0a2238'); }
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    /* wooden rail around a green baize table */
+    var wood = ctx.createLinearGradient(0, 0, W, H);
+    wood.addColorStop(0, '#7a4a26'); wood.addColorStop(0.5, '#5e3819'); wood.addColorStop(1, '#6d421f');
+    ctx.fillStyle = wood; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1.5;
+    for (var wl = -H; wl < W; wl += 46) {
+      ctx.beginPath(); ctx.moveTo(wl, 0); ctx.lineTo(wl + H * 0.35, H); ctx.stroke();
+    }
+    var rail = Math.max(10, Math.min(20, W * 0.016));
+    var g = ctx.createRadialGradient(W / 2, H * 0.36, 20, W / 2, H / 2, Math.max(W, H) * 0.82);
+    if (light) { g.addColorStop(0, '#2a8557'); g.addColorStop(1, '#175c3d'); }
+    else { g.addColorStop(0, '#1e6b4a'); g.addColorStop(1, '#0e3d28'); }
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.roundRect(rail, rail, W - rail * 2, H - rail * 2, 14); ctx.fill();
+    ctx.strokeStyle = 'rgba(201,162,39,.65)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(rail + 5, rail + 5, W - rail * 2 - 10, H - rail * 2 - 10, 10); ctx.stroke();
+    /* faint baize weave + a big suit watermark in the middle */
+    ctx.strokeStyle = 'rgba(255,255,255,.035)'; ctx.lineWidth = 1;
+    for (var wy = rail + 8; wy < H - rail; wy += 7) {
+      ctx.beginPath(); ctx.moveTo(rail + 6, wy); ctx.lineTo(W - rail - 6, wy); ctx.stroke();
+    }
+    C.suit(ctx, 0, W / 2, H * 0.62, Math.min(W, H) * 0.34, 'rgba(255,248,234,.05)');
     if (!cols) return;
     layout();
     var cw = geo.cw, ch = geo.ch, i, s, k;
@@ -521,6 +544,7 @@
     if (tag === 'INPUT') { if (e.code === 'Enter') $('btn-deal').click(); return; }
     if (state === 'menu') return;
     if (e.code === 'KeyM') { toggleSound(); return; }
+    if (e.code === 'Escape' && fsElement()) return; // Esc exits fullscreen, no pause/resume
     if (state === 'paused') { if (e.code === 'Escape' || e.code === 'KeyP') resume(); return; }
     if (state !== 'playing') return;
     kbActive = true;
@@ -563,10 +587,13 @@
   // ── HUD / messaggi / pannelli ──
   function updateHud() {
     if (!cols) return;
-    $('hud-game').textContent = (W < 560 ? '#' : 'Game #') + gameNo;
-    $('hud-moves').textContent = moves + (moves === 1 ? ' move · ' : ' moves · ') + fmt(time);
+    $('hud-game').textContent = 'Game #' + gameNo;
+    $('hud-moves').textContent = moves + (moves === 1 ? ' move \u00b7 ' : ' moves \u00b7 ') + fmt(time);
     var home = found.reduce(function (a, f) { return a + f.length; }, 0);
-    $('hud-found').textContent = home + '/52 home';
+    $('hud-found').textContent = home + '/52';
+    $('hud-bar').style.width = (home / 52 * 100) + '%';
+    var free = cells.filter(function (c) { return !c; }).length;
+    $('hud-cells').textContent = free + (free === 1 ? ' free cell' : ' free cells');
     $('btn-undo').disabled = !history.length;
   }
   function showMsg(text) {
@@ -601,7 +628,7 @@
     save();
     state = 'menu';
     overlayEl.classList.add('hidden');
-    hudEl.classList.add('hidden'); cornerEl.classList.add('hidden'); barEl.classList.add('hidden');
+    hudEl.classList.add('hidden'); scoreEl.classList.add('hidden'); btnPause.classList.add('hidden'); barEl.classList.add('hidden'); msgEl.classList.add('hidden');
     refreshStart();
     startEl.classList.remove('hidden');
   }
@@ -619,7 +646,35 @@
   }
   $('btn-sound').addEventListener('click', function (e) { toggleSound(); e.currentTarget.blur(); });
   $('btn-pause').addEventListener('click', function (e) { pause(); e.currentTarget.blur(); });
-  $('btn-undo').addEventListener('click', function (e) { autoHold = false; undo(); e.currentTarget.blur(); });
+  // fullscreen: red button inside the game, also in the menu.
+  // iPhone Safari has no element fullscreen: button hidden.
+  // If the request is refused (iframe without allowfullscreen) it hides.
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function (e) {
+    e.currentTarget.blur();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
+  [btnFs, btnPause, $('btn-sound')].forEach(function (b) {
+    b.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  });
+  $('btn-undo').addEventListener('click' , function (e) { autoHold = false; undo(); e.currentTarget.blur(); });
   $('btn-hint').addEventListener('click', function (e) { showHint(); e.currentTarget.blur(); });
   $('btn-restart').addEventListener('click', function (e) { freshStart(gameNo, false); e.currentTarget.blur(); });
   $('btn-new').addEventListener('click', function (e) { freshStart(1 + Math.floor(Math.random() * 99999), true); e.currentTarget.blur(); });
